@@ -1,0 +1,13 @@
+import {build} from 'esbuild';import fs from 'node:fs/promises';import path from 'node:path';
+const out=path.resolve('dist');if(path.dirname(out)!==process.cwd()||path.basename(out)!=='dist')throw new Error('Invalid build output');await fs.rm(out,{recursive:true,force:true});await fs.mkdir('dist/assets',{recursive:true});
+await build({absWorkingDir:process.cwd(),entryPoints:{widget:path.resolve('src/widget.js')},tsconfigRaw:{},bundle:true,splitting:true,format:'esm',platform:'browser',target:'chrome140',outdir:'dist/assets',minify:true,chunkNames:'chunks/[name]-[hash]',external:['canvas'],logLevel:'info'});
+await fs.copyFile('widget.html','dist/index.html');await fs.copyFile('widget.css','dist/widget.css');
+await fs.mkdir('dist/fonts',{recursive:true});
+for(const family of ['dm-sans','manrope'])for(const weight of [400,500,600,700,800])await fs.copyFile(`node_modules/@fontsource/${family}/files/${family}-latin-${weight}-normal.woff2`,`dist/fonts/${family}-${weight}.woff2`);
+await fs.copyFile('assets/fonts/NotoSans-Regular.ttf','dist/fonts/NotoSans-Regular.ttf');
+await fs.copyFile('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','dist/pdf.worker.min.mjs');
+for(const folder of ['cmaps','standard_fonts','wasm'])await fs.cp('node_modules/pdfjs-dist/'+folder,'dist/'+folder,{recursive:true});
+await fs.mkdir('dist/ocr/core',{recursive:true});await fs.mkdir('dist/ocr/lang',{recursive:true});await fs.copyFile('node_modules/tesseract.js/dist/worker.min.js','dist/ocr/worker.min.js');
+for(const file of await fs.readdir('node_modules/tesseract.js-core'))if(file.endsWith('.wasm')||file.endsWith('.wasm.js'))await fs.copyFile('node_modules/tesseract.js-core/'+file,'dist/ocr/core/'+file);
+await fs.copyFile('node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz','dist/ocr/lang/eng.traineddata.gz');
+await import('./licenses.mjs');console.log('Built offline desktop assets.');
