@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:3f59cded-9f14-4cb9-be84-2a7ac92171e5",
+  "serialNumber": "urn:uuid:ca75e250-1779-4eb7-a971-e56e94152f6c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-28T08:57:53.865Z",
+    "timestamp": "2026-11-28T10:11:17.572Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -19,14 +19,14 @@
       }
     ],
     "component": {
-      "bom-ref": "luma-converter@1.3.0",
+      "bom-ref": "luma-converter@1.4.0",
       "type": "application",
       "name": "luma-circle-source-v1.3",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "scope": "required",
       "author": "Luma",
       "description": "A floating desktop circle for automatic drag-and-drop conversion",
-      "purl": "pkg:npm/luma-converter@1.3.0",
+      "purl": "pkg:npm/luma-converter@1.4.0",
       "properties": [
         {
           "name": "cdx:npm:package:private",
@@ -2269,6 +2269,39 @@
       ]
     },
     {
+      "bom-ref": "@tesseract.js-data/ara@1.0.0",
+      "type": "library",
+      "name": "@tesseract.js-data/ara",
+      "version": "1.0.0",
+      "scope": "optional",
+      "purl": "pkg:npm/%40tesseract.js-data/ara@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@tesseract.js-data/ara/-/ara-1.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6c1eb402fe9db2ff4b454ae568ce928270308d4a5d6da9f0f497f799b8430990215fb0a9f2eed88c8f0459f0af3211f74764094ffd8403c7228ea3c034e87068"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "@tesseract.js-data/eng@1.0.0",
       "type": "library",
       "name": "@tesseract.js-data/eng",
@@ -2291,6 +2324,39 @@
         {
           "alg": "SHA-512",
           "content": "99b4ee9a6e8a40f507cb34cf41a17739b5d89f1d12aaa7d5da769ba855500700fa2a5ecf84648b4b33a57c54d6cb43f7063821692280d96f46075f4993e65c4e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@tesseract.js-data/fra@1.0.0",
+      "type": "library",
+      "name": "@tesseract.js-data/fra",
+      "version": "1.0.0",
+      "scope": "optional",
+      "purl": "pkg:npm/%40tesseract.js-data/fra@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@tesseract.js-data/fra/-/fra-1.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a69e7c80c6a8ca27680412dde72e6b9dfd165b4635f7de10ac6a99ad86ad213a8853f01179424cca40fe618dc90e0be79a0cfbb80c755268638eec84995f0910"
         }
       ],
       "licenses": [
@@ -15990,11 +16056,13 @@
   ],
   "dependencies": [
     {
-      "ref": "luma-converter@1.3.0",
+      "ref": "luma-converter@1.4.0",
       "dependsOn": [
         "@fontsource/dm-sans@5.3.0",
         "@fontsource/manrope@5.3.0",
+        "@tesseract.js-data/ara@1.0.0",
         "@tesseract.js-data/eng@1.0.0",
+        "@tesseract.js-data/fra@1.0.0",
         "docx@9.16.1",
         "electron@45.5.0",
         "electron-builder@26.18.0",
@@ -16387,7 +16455,15 @@
       ]
     },
     {
+      "ref": "@tesseract.js-data/ara@1.0.0",
+      "dependsOn": []
+    },
+    {
       "ref": "@tesseract.js-data/eng@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@tesseract.js-data/fra@1.0.0",
       "dependsOn": []
     },
     {

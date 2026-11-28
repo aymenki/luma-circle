@@ -2,40 +2,52 @@
 
 ## Start and move Luma
 
-1. Download the Windows executable from [Releases](https://github.com/aymenki/luma-circle/releases/latest).
-2. Quit an older running Luma circle before opening the new executable. The portable bundle may take a moment to extract on first launch.
-3. Click the floating circle to reveal the twelve formats. Hold and drag its center or rim to move it; it remembers its position.
+Download the Windows executable from [Releases](https://github.com/aymenki/luma-circle/releases/latest). Quit an older running circle before opening an update. The portable bundle may take a moment to extract.
+
+Click the floating circle to reveal the twelve formats. Hold and drag its center or rim to move it, including onto another monitor. It remembers its position. Press Escape to collapse it.
 
 ![The floating circle](luma-circle-collapsed.png)
 
-## Convert a file
+## Convert and find the result
 
-Drop one file or a batch directly onto the **output** format you want. For example, drop a PDF onto **Word**, a TXT file onto **Excel**, or an XLS workbook onto **PDF**. You can also click a format circle to browse for files.
+Drop a file or a batch onto the **output** format. For example: PDF onto **Word**, TXT onto **Excel**, or XLS onto **PDF**. Clicking a format opens the file picker.
 
-The center shows progress. A successful conversion shows **Saved to your folder** and the output filename. Multiple image pages are bundled in a ZIP.
+The **Activity** card shows every file's progress. When a file finishes, its result shows the filename and full saved path. **Open file** launches that output; **Open folder** reveals it in Explorer. **Change folder** selects where future outputs are saved. The default is **Downloads → Luma Conversions**. Existing files are never overwritten; repeated names receive a number.
 
-![A completed example conversion](luma-circle-converted.png)
+![Activity and a completed conversion](luma-circle-converted.png)
 
-## Find the saved files
+Click **Activity** below the wheel to reopen or hide the card. Closing the card or collapsing the circle keeps jobs running. **Clear finished** removes completed, failed and cancelled entries from the card; it does not delete saved files. Activity is kept for the current session, not across app restarts.
 
-The default folder is **Downloads → Luma Conversions**.
+## Batch controls
 
-- With the format menu open, click **Open output folder** at the bottom.
-- Or right-click the circle and choose **Open output folder**.
-- To change the destination, right-click and choose **Choose output folder…**.
+Each queued or active file has **Cancel**. Each failed or cancelled file has **Retry**. **Cancel all** stops cancellable active work and removes pending work from the queue. A file already being saved finishes saving. Outputs completed earlier remain in the output folder. Retry uses the current language and PDF mode.
 
-Existing files are not overwritten. A repeated filename receives a number.
+Up to 50 unfinished files can be queued. Files are processed one at a time in a separate process, keeping the circle responsive. Quitting Luma stops unfinished jobs.
+
+## OCR language
+
+Choose **English**, **Français**, **العربية** or **English + Français + العربية** before adding files. The selection is remembered. The chosen language applies to newly added jobs and retries. Recognition runs locally using bundled models; no cloud account is needed. Review OCR text and inferred table columns. Clear, upright, high-resolution scans produce better results.
+
+## PDF to Word
+
+- **Editable text & tables** reconstructs selectable text, source font sizes and basic bold/italic styles, inferred aligned tables and embedded images. Fonts are substituted when the original font is unavailable. Scanned pages use OCR. Review column order, tables, rotated text and spacing; PDF has no underlying Word layout to recover perfectly.
+- **Page appearance (images)** puts rendered PDF pages in a Word document at the original page size. It preserves visual appearance; the text is **not editable**. The output can be larger.
+
+The mode is remembered and captured when a job is queued. Other text exports extract text/table values. Workbook conversions use cell values and cached formula results; macros are not executed and charts/styles are not retained.
+
+## Windows controls
+
+The purple **L** icon in the system tray offers **Show circle**, **Show conversions**, **Open output folder**, **Hide circle** and **Quit Luma**. Windows may place it under the hidden-icons arrow. **Ctrl+Shift+Space** restores the circle if another app has not claimed that shortcut. Right-click the circle for Options, destination selection, Always on top and Help.
 
 ## Common problems
 
 | Problem | What to check |
 | --- | --- |
-| An older circle opens | Quit it through Options, then open the new executable. |
-| Excel input is not recognized | Version 1.3 supports XLS, XLSX, XLSM, XLSB and common templates. Drop the saved workbook, not a Windows .lnk shortcut. |
-| Password-protected workbook or PDF | Open it in its original app and save an unprotected copy you are authorized to use. |
-| Wrong OCR text or columns | English OCR and inferred table columns need review. Use a clearer source image or edit the output. |
-| Document layout changes | Text extraction preserves text, not complex page layout or embedded images. Use PDF-to-image for page appearance. |
-| Large input is rejected | Check the limits in the README and split the input if needed. |
-| Windows reports an unknown publisher | The current release is unsigned. See [signing information](CODE_SIGNING.md) and verify the checksum before deciding whether to use it. |
-
-Right-click the circle for **Always on top**, **Help**, or **Quit**. Press Escape to collapse the format menu.
+| An older circle opens | Quit it through Options or its tray icon, then open the new executable. |
+| Excel is not recognized | Drop the saved XLS/XLSX/XLSM/XLSB workbook, not a Windows .lnk shortcut. |
+| Protected workbook or PDF | Open it in its original app and save an unprotected copy you are authorized to use. |
+| Wrong OCR text | Select the correct language, use a clearer source and review the output. |
+| Word layout changes | Try Page appearance when editable text is less important than appearance. |
+| A result no longer opens | It may have been moved or deleted outside Luma. Browse the saved path or convert again. |
+| Input is too large | Check the limits in the README and split the input. |
+| Unknown publisher warning | This release is unsigned. See [signing information](CODE_SIGNING.md). |

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0 — 2026-11-28
+
+- Added a glass activity card with full saved paths, Open file/Open folder and destination selection.
+- Added visible batch progress, per-file Cancel/Retry, Cancel all and Clear finished. Conversions use isolated renderer processes so active work can be cancelled without freezing the circle.
+- Added offline French, Arabic and mixed-language OCR alongside English, with remembered settings.
+- Improved PDF → Word with font sizes/styles, inferred tables and source images. Added explicit page-appearance mode using non-editable page images.
+- Added a branded multi-resolution Windows icon, system tray controls and a recovery shortcut.
+- Preserved the movable floating circle and existing format support. The release remains unsigned pending a trusted signing certificate or service.
+
+
 ## 1.3.0
 
 - Added legacy Excel XLS, macro-enabled XLSM, binary XLSB, templates, Excel XML and ODS input support.

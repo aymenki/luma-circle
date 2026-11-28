@@ -2,19 +2,19 @@
 
 ## Current release: unsigned
 
-On **28 November 2026**, Windows Authenticode verification reported **NotSigned** for Luma-Circle-1.3.0.exe. No usable, unexpired code-signing certificate with a private key was available in the current user's certificate store. No certificate has been fabricated or added to a trusted-root store.
+On **28 November 2026**, Windows Authenticode verification reported **NotSigned** for Luma-Circle-1.4.0.exe. No usable, unexpired code-signing certificate with a private key was available in the current user's certificate store. No certificate has been fabricated or added to a trusted-root store.
 
 The current release is not claimed to be Microsoft-certified, independently audited or digitally signed by a verified publisher. The MIT license grants code-use rights; it is not a security certificate.
 
 ## Verify a download
 
-Download the executable and its .sha256 companion from the same [GitHub release](https://github.com/aymenki/luma-circle/releases/tag/v1.3.0).
+Download the executable and its .sha256 companion from the same [GitHub release](https://github.com/aymenki/luma-circle/releases/tag/v1.4.0).
 
 ```powershell
-$actual = (Get-FileHash .\Luma-Circle-1.3.0.exe -Algorithm SHA256).Hash.ToLower()
-$expected = ((Get-Content .\Luma-Circle-1.3.0.exe.sha256).Trim() -split '\s+')[0]
+$actual = (Get-FileHash .\Luma-Circle-1.4.0.exe -Algorithm SHA256).Hash.ToLower()
+$expected = ((Get-Content .\Luma-Circle-1.4.0.exe.sha256).Trim() -split '\s+')[0]
 if ($actual -ne $expected) { throw 'Checksum mismatch' }
-Get-AuthenticodeSignature .\Luma-Circle-1.3.0.exe |
+Get-AuthenticodeSignature .\Luma-Circle-1.4.0.exe |
   Select-Object Status, StatusMessage
 ```
 
@@ -29,15 +29,15 @@ The expected Authenticode status for this release is **NotSigned**. A matching S
    ```powershell
    signtool sign /fd SHA256 /sha1 "CERTIFICATE_THUMBPRINT" `
      /tr "YOUR_PROVIDER_RFC3161_TIMESTAMP_URL" /td SHA256 `
-     ".\release\Luma-Circle-1.3.0.exe"
-   signtool verify /pa /v ".\release\Luma-Circle-1.3.0.exe"
-   Get-AuthenticodeSignature ".\release\Luma-Circle-1.3.0.exe" |
+     ".\release\Luma-Circle-1.4.0.exe"
+   signtool verify /pa /v ".\release\Luma-Circle-1.4.0.exe"
+   Get-AuthenticodeSignature ".\release\Luma-Circle-1.4.0.exe" |
      Format-List Status, SignerCertificate, TimeStamperCertificate
    ```
 
-   Replace the placeholders with values from the actual signing provider. Hardware and managed signing services can require different arguments or tools. The existing build disables automatic signing; this example signs the final artifact after packaging.
+   Replace the placeholders with values from the actual signing provider. Hardware and managed signing services can require different arguments or tools. The existing build edits executable resources for the custom icon, with signing explicitly disabled (signExecutable: false); this example signs the final artifact after packaging.
 
-4. Verify the expected publisher and certificate chain, then generate a new checksum **after signing**. Publish the signed build as a new release, together with updated signing and integrity information. Do not silently replace the unsigned v1.3.0 artifact.
+4. Verify the expected publisher and certificate chain, then generate a new checksum **after signing**. Publish the signed build as a new release, together with updated signing and integrity information. Do not silently replace the unsigned v1.4.0 artifact.
 
 Signing does not guarantee immediate SmartScreen reputation or the absence of warnings. A self-signed development certificate is not a substitute for trusted public distribution.
 

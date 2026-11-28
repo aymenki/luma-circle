@@ -16,18 +16,18 @@
 
 | Floating circle | Format menu | Completed conversion |
 |:---:|:---:|:---:|
-| <img src="docs/luma-circle-collapsed.png" width="100" alt="The compact floating Luma circle"> | <img src="docs/luma-circle.png" width="260" alt="Twelve output formats surrounding the circle"> | <img src="docs/luma-circle-converted.png" width="260" alt="Example CSV converted and saved as an Excel workbook"> |
+| <img src="docs/luma-circle-collapsed.png" width="100" alt="The compact floating Luma circle"> | <img src="docs/luma-circle.png" width="260" alt="Twelve output formats surrounding the circle"> | <img src="docs/luma-circle-converted.png" width="420" alt="Example CSV converted and saved as an Excel workbook"> |
 
 The screenshots show the actual renderer with synthetic data. The banner is original project artwork. No personal documents or desktop contents are shown.
 
 ## Get started
 
-1. Download **Luma-Circle-1.3.0.exe** from [Releases](https://github.com/aymenki/luma-circle/releases/tag/v1.3.0). No installation or account is needed.
+1. Download **Luma-Circle-1.4.0.exe** from [Releases](https://github.com/aymenki/luma-circle/releases/tag/v1.4.0). No installation or account is needed.
 2. Quit an older running circle before opening an update. The portable bundle may take a moment to extract.
 3. Click the circle and drop files onto the format you want. Conversion and saving start automatically.
 4. Hold and drag the center or rim to move it. Its position is remembered after restarting.
 
-**Where are my files?** By default: **Downloads → Luma Conversions**. Click **Open output folder** below the format menu, or right-click the circle. Use **Choose output folder…** to change the destination. Existing output files receive a number rather than being overwritten.
+**Where are my files?** By default: **Downloads → Luma Conversions**. The **Activity** card shows the exact saved path. Use **Open file** or **Open folder** on a result. Click **Change folder** in Activity, or use **Choose output folder…** in Options. Existing output files receive a number rather than being overwritten.
 
 The current Windows release is **unsigned**. A SHA-256 checksum is provided; it is an integrity check, not a trusted publisher certificate. [Read the signing status and verification instructions.](docs/CODE_SIGNING.md)
 
@@ -35,9 +35,13 @@ The current Windows release is **unsigned**. A SHA-256 checksum is provided; it 
 
 - Twelve output formats, selected by dropping onto a circle.
 - Document, image, spreadsheet and structured-data conversion.
-- Offline English OCR for images and scanned PDF pages.
+- Offline English, French, Arabic and mixed-language OCR.
 - TXT-to-Excel column detection and support for older Excel workbooks.
 - Movable, always-on-top widget with remembered placement.
+- Activity card with per-file progress, Cancel, Retry and full saved paths.
+- Open file/Open folder actions and a configurable destination.
+- Editable PDF → Word reconstruction with detected tables, images and font sizes, plus a page-appearance mode.
+- Branded Windows icon, system tray controls and Ctrl+Shift+Space to restore the circle.
 - Automatic saving, batch input and ZIP export for multiple image pages.
 
 ## Supported formats
@@ -56,8 +60,8 @@ Every supported input can be sent to any output circle. For example: PDF → Wor
 ### Conversion details
 
 - Text-to-Excel detects tabs, commas, semicolons, pipes or consistently aligned spaces. Other text uses one row per line.
-- Review OCR results and inferred table columns. English OCR can make mistakes.
-- Text exports do not preserve complex document layouts or embedded images. Use PDF-to-image when page appearance matters.
+- Choose the OCR language before dropping files. Review recognized text and inferred table columns.
+- PDF → Word **Editable text & tables** reconstructs selectable text, inferred tables, source images and font sizes. Complex columns, rotations and spacing may change. **Page appearance** embeds page images in Word; its text is not editable. Other text exports extract text and table values.
 - Workbook exports use cell values and cached formula results. Macros, charts and styling are not retained.
 - CSV, TSV and JSON use the first worksheet, table or page. Multi-page image exports use a ZIP; GIF conversion uses the first frame.
 - Some Unicode PDF exports use rendered page images. Blank images may produce empty text files.
@@ -68,8 +72,8 @@ Every supported input can be sent to any output circle. For example: PDF → Wor
 | Item | Current status |
 | --- | --- |
 | Project license | [MIT](LICENSE) — use, modify and share under its terms |
-| Windows Authenticode signature | **NotSigned** for v1.3.0 |
-| SHA-256 | Included with the [Windows release](https://github.com/aymenki/luma-circle/releases/tag/v1.3.0) |
+| Windows Authenticode signature | **NotSigned** for v1.4.0 |
+| SHA-256 | Included with the [Windows release](https://github.com/aymenki/luma-circle/releases/tag/v1.4.0) |
 | Independent security certification | None claimed |
 | Software bill of materials | [CycloneDX dependency inventory](docs/sbom.cdx.json) |
 | Third-party terms | [Notices](THIRD-PARTY-NOTICES.txt) and [dependency reference](docs/DEPENDENCIES.md) |
@@ -100,10 +104,11 @@ The build is written to the release folder. Generated executables are distribute
 ~~~powershell
 npm test
 npm run test:excel
+npm run test:features
 npm run test:movement
 ~~~
 
-Local development checks covered **180 core conversion combinations**, **108 workbook conversions**, movement, saved placement, OCR, delimiter detection and file saving. The dependency-advisory snapshot reported **0 vulnerabilities on 28 November 2026**. These checks are not independent security certification. [Results, evidence and limitations](docs/VALIDATION.md).
+Local development checks covered **180 core conversion combinations**, **108 workbook conversions**, 21 new feature checks, movement, saved placement, multilingual OCR, delimiter detection and file saving. The dependency-advisory snapshot reported **0 vulnerabilities on 28 November 2026**. These checks are not independent security certification. [Results, evidence and limitations](docs/VALIDATION.md).
 
 Recreate the screenshots after building with **npm run docs:screenshots**.
 

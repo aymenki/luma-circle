@@ -1,0 +1,11 @@
+{
+  "version": "1.4.0",
+  "tested_code_files_identical": 24,
+  "project_license_bundled": true,
+  "ocr_data_notices_bundled": true,
+  "bundled_ocr_languages": [
+    "eng",
+    "fra",
+    "ara"
+  ]
+}

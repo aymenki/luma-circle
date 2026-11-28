@@ -14,8 +14,8 @@ const escapeHTML = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 const blob = (value,type) => new Blob([value],{type});
 async function loadPDF(file) {
   const pdfjs=await import('pdfjs-dist/build/pdf.mjs');
-  pdfjs.GlobalWorkerOptions.workerSrc=new URL('../pdf.worker.min.mjs',import.meta.url).href;
-  const task=pdfjs.getDocument({data:await file.arrayBuffer(),cMapUrl:new URL('../cmaps/',import.meta.url).href,cMapPacked:true,standardFontDataUrl:new URL('../standard_fonts/',import.meta.url).href,wasmUrl:new URL('../wasm/',import.meta.url).href,isEvalSupported:false});try{return {pdf:await task.promise,close:()=>task.destroy()};}catch(error){await task.destroy();throw error;}
+  pdfjs.GlobalWorkerOptions.workerSrc=new URL('/pdf.worker.min.mjs',location.href).href;
+  const task=pdfjs.getDocument({data:await file.arrayBuffer(),cMapUrl:new URL('/cmaps/',location.href).href,cMapPacked:true,standardFontDataUrl:new URL('/standard_fonts/',location.href).href,wasmUrl:new URL('/wasm/',location.href).href,isEvalSupported:false});try{return {pdf:await task.promise,close:()=>task.destroy()};}catch(error){await task.destroy();throw error;}
 }
 async function imageCanvas(file) {
   const url=URL.createObjectURL(file);
@@ -28,7 +28,7 @@ async function imageCanvas(file) {
 function canvasBlob(canvas,type) {return new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('This image could not be encoded.')),type,.94));}
 async function toPDF(pages) {
   const {jsPDF}=await import('jspdf');const pdf=new jsPDF({unit:'pt',format:'a4'});
-  const bytes=new Uint8Array(await (await fetch(new URL('../fonts/NotoSans-Regular.ttf',import.meta.url))).arrayBuffer());
+  const bytes=new Uint8Array(await (await fetch(new URL('/fonts/NotoSans-Regular.ttf',location.href))).arrayBuffer());
   let binary='';for(let i=0;i<bytes.length;i+=8192) binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
   pdf.addFileToVFS('NotoSans-Regular.ttf',btoa(binary));pdf.addFont('NotoSans-Regular.ttf','NotoSans','normal');pdf.setFont('NotoSans');pdf.setFontSize(11);
   for(let p=0;p<pages.length;p++) {if(p)pdf.addPage();let y=48;
@@ -39,7 +39,7 @@ async function toPDF(pages) {
 }
 async function documentOutput(pages,target) {
   if (target==='docx') {const {Document,Paragraph,TextRun,Packer}=await import('docx');
-    const doc=new Document({sections:pages.map(text=>({children:text.split('\n').map(line=>new Paragraph({children:[new TextRun({text:line,font:'Calibri',size:22})],spacing:{after:100}}))}))});return Packer.toBlob(doc);
+    const doc=new Document({sections:pages.map(text=>({children:text.split('\n').map(line=>new Paragraph({bidirectional:/[\u0600-\u06ff]/.test(line),children:[new TextRun({text:line,font:'Calibri',size:22,rightToLeft:/[\u0600-\u06ff]/.test(line)})],spacing:{after:100}}))}))});return Packer.toBlob(doc);
   }
   if(target==='pdf') return toPDF(pages);
   if(target==='html')return blob('<!doctype html><html lang="en"><meta charset="UTF-8"><title>Converted document</title><body><main>'+pages.map(text=>'<section><pre style="white-space:pre-wrap;font-family:system-ui">'+escapeHTML(text)+'</pre></section>').join('<hr>')+'</main></body></html>','text/html;charset=utf-8');

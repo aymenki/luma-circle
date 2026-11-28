@@ -1,14 +1,14 @@
 {
   "application": "Luma Circle",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "checked_on": "2026-11-28",
-  "file": "Luma-Circle-1.3.0.exe",
-  "size_bytes": 432835503,
-  "sha256": "184de23cba8a0ef92d41141034efcd6b44509de539146ec573ac7d2d039aed8c",
+  "file": "Luma-Circle-1.4.0.exe",
+  "size_bytes": 435387232,
+  "sha256": "61f89d4e5d43f75e9b1c4d096b2c6d283781ff7bc36c293434d683c8532ed0cd",
   "authenticode_status": "NotSigned",
   "trusted_publisher_signature_present": false,
   "publisher_certificate": null,
-  "release_url": "https://github.com/aymenki/luma-circle/releases/tag/v1.3.0",
-  "release_source_commit": "125cfed989af239b413acd5d9c1f05b61024fdc8",
+  "release_url": "https://github.com/aymenki/luma-circle/releases/tag/v1.4.0",
+  "source_ref": "refs/tags/v1.4.0",
   "note": "SHA-256 is an integrity check, not a signing certificate or security certification."
 }

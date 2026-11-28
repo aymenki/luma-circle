@@ -1,0 +1,45 @@
+{
+  "version": "1.4.0",
+  "packaged": true,
+  "passed": [
+    "Starts as one compact circle",
+    "Conversion uses a separate renderer process",
+    "Batch completes files and cancels queued item individually",
+    "Result shows the actual full saved path",
+    "Open file and Open folder use the saved result",
+    "Retry converts the previously cancelled file",
+    "Active OCR cancellation terminates only its renderer promptly",
+    "Next conversion succeeds after active cancellation",
+    "Failed files show a useful error and Retry",
+    "OCR language and Word mode persist to preferences",
+    "Result opener rejects unknown identifiers",
+    "Automatic saving never overwrites an existing output",
+    "Editable PDF → Word reconstructs table cells and multiple pages",
+    "PDF → Word retains heading size and bold styling",
+    "Editable PDF → Word includes source image",
+    "Appearance mode embeds each page and clearly labels non-editable text",
+    "English offline OCR recognizes text",
+    "French offline OCR recognizes text",
+    "Arabic offline OCR recognizes Arabic script",
+    "Mixed-language OCR loads all bundled packs",
+    "Windows multi-resolution app icon decodes"
+  ],
+  "ocr": [
+    {
+      "language": "eng",
+      "text": "LUMA CONVERTER"
+    },
+    {
+      "language": "fra",
+      "text": "BONJOUR LE MONDE"
+    },
+    {
+      "language": "ara",
+      "text": "مرحبا بالعالم"
+    },
+    {
+      "language": "eng+fra+ara",
+      "text": "LUMA BONJOUR"
+    }
+  ]
+}
