@@ -1,0 +1,17 @@
+{
+  "pairs": 108,
+  "reports": [
+    "sample.xlsx: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "sample.xls: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "sample.xlsm: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "sample.xlsb: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "sample.xlt: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "sample.xltx: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "sample.xltm: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "sample.xml: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "sample.ods: 12 outputs, cell types, leading zeros, Unicode and cached formula values",
+    "Dropping a legacy XLS workbook onto PDF converts automatically",
+    "Excel shortcuts produce specific guidance",
+    "Plain text with an XLS extension is accepted as a sheet"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "pairs": 180,
+  "reports": [
+    "TXT to XLSX preserves tab rows and columns",
+    "TXT to XLSX preserves comma rows and columns",
+    "TXT to XLSX preserves semicolon rows and columns",
+    "TXT to XLSX preserves plain rows and columns",
+    "180 real conversion combinations passed",
+    "Offline image OCR reads text",
+    "Scanned PDF OCR reads text",
+    "DOCX extraction preserves text",
+    "HTML input removes scripts",
+    "JSON objects convert to Excel",
+    "Multi-page text images are bundled",
+    "Malformed PDF rejected",
+    "Unknown binary format rejected clearly",
+    "Widget starts collapsed",
+    "Circle reveals twelve formats",
+    "Dropping TXT onto Excel converts automatically",
+    "Circle collapses",
+    "Multi-page images contain distinct page content"
+  ]
+}

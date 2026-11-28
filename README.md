@@ -1,25 +1,48 @@
+![Luma Circle — Your files. A fresh format.](docs/banner.png)
+
 # Luma Circle
 
-A floating Windows desktop circle for private, offline file conversion. Click to reveal twelve output formats, then drop files onto the format you want.
+**A floating, glass-style Windows file converter.** Click the circle, drop a file onto an output format, and keep the conversion on your device.
 
-![Luma Circle expanded](docs/luma-circle.png)
+[![Release](https://img.shields.io/github/v/release/aymenki/luma-circle?color=8b72cf)](https://github.com/aymenki/luma-circle/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-8b72cf)](LICENSE)
+![Windows x64](https://img.shields.io/badge/platform-Windows_x64-6b8bb8)
+![Offline conversion](https://img.shields.io/badge/conversion-offline-589a83)
+[![Windows signature: unsigned](https://img.shields.io/badge/Windows_signature-unsigned-d28b3f)](docs/CODE_SIGNING.md)
 
-## Use the Windows app
+**[Download the Windows app](https://github.com/aymenki/luma-circle/releases/latest)** · [User guide](docs/USER_GUIDE.md) · [Signing and checksums](docs/CODE_SIGNING.md) · [Privacy](docs/PRIVACY.md)
 
-Download **Luma-Circle-1.3.0.exe** from this repository's Releases and open it. No installation or account is needed. The app is unsigned, so Windows may show an unrecognized-app message.
+## Screenshots
 
-- Click the circle to reveal the output formats.
-- Drop one or more files onto a format to convert automatically.
-- Drag the center or rim to move it. Its position is remembered after restarting.
-- Right-click for **Open output folder**, **Choose output folder**, **Always on top**, **Help**, or **Quit**.
+| Floating circle | Format menu | Completed conversion |
+|:---:|:---:|:---:|
+| <img src="docs/luma-circle-collapsed.png" width="100" alt="The compact floating Luma circle"> | <img src="docs/luma-circle.png" width="260" alt="Twelve output formats surrounding the circle"> | <img src="docs/luma-circle-converted.png" width="260" alt="Example CSV converted and saved as an Excel workbook"> |
 
-Converted files save to **Downloads → Luma Conversions** by default. Existing files are never overwritten; duplicate names receive a number. Quit an older running version before opening an update.
+The screenshots show the actual renderer with synthetic data. The banner is original project artwork. No personal documents or desktop contents are shown.
 
-## Formats
+## Get started
 
-Every supported input can convert to any of these twelve outputs:
+1. Download **Luma-Circle-1.3.0.exe** from [Releases](https://github.com/aymenki/luma-circle/releases/tag/v1.3.0). No installation or account is needed.
+2. Quit an older running circle before opening an update. The portable bundle may take a moment to extract.
+3. Click the circle and drop files onto the format you want. Conversion and saving start automatically.
+4. Hold and drag the center or rim to move it. Its position is remembered after restarting.
 
-**DOCX · PDF · TXT · Markdown · HTML · PNG · JPEG · WebP · XLSX · CSV · TSV · JSON**
+**Where are my files?** By default: **Downloads → Luma Conversions**. Click **Open output folder** below the format menu, or right-click the circle. Use **Choose output folder…** to change the destination. Existing output files receive a number rather than being overwritten.
+
+The current Windows release is **unsigned**. A SHA-256 checksum is provided; it is an integrity check, not a trusted publisher certificate. [Read the signing status and verification instructions.](docs/CODE_SIGNING.md)
+
+## Features
+
+- Twelve output formats, selected by dropping onto a circle.
+- Document, image, spreadsheet and structured-data conversion.
+- Offline English OCR for images and scanned PDF pages.
+- TXT-to-Excel column detection and support for older Excel workbooks.
+- Movable, always-on-top widget with remembered placement.
+- Automatic saving, batch input and ZIP export for multiple image pages.
+
+## Supported formats
+
+**Outputs:** DOCX · PDF · TXT · Markdown · HTML · PNG · JPEG · WebP · XLSX · CSV · TSV · JSON
 
 | Input family | Supported files |
 | --- | --- |
@@ -28,15 +51,34 @@ Every supported input can convert to any of these twelve outputs:
 | Workbooks | XLSX, XLS, XLSM, XLSB, XLT, XLTX, XLTM, Excel 2003 XML, ODS |
 | Data | CSV, TSV, JSON |
 
-Text-to-Excel detects tabs, commas, semicolons, pipes or consistently aligned spaces. Ordinary text uses one row per line. Images and scanned PDF pages use bundled offline **English OCR**. Documents and workbooks can render as page images; multiple image pages are saved in a ZIP. Same-format drops save a copy.
+Every supported input can be sent to any output circle. For example: PDF → Word, TXT → Excel, XLS → PDF, a document → PNG, or an image → text through OCR. Same-format drops save a copy.
 
-Review OCR results and inferred table columns. Text exports do not preserve complex document layouts or embedded images. Workbook exports use cell values and cached formula results; macros, charts and styling are not retained. CSV, TSV and JSON use the first worksheet, table or page. GIF conversion uses the first frame. Some Unicode PDF exports use rendered page images. Blank images can produce empty text files.
+### Conversion details
 
-Legacy Word DOC, presentations, audio, video and other unlisted formats are outside the app's scope. Drop the workbook file itself rather than an Excel application shortcut.
+- Text-to-Excel detects tabs, commas, semicolons, pipes or consistently aligned spaces. Other text uses one row per line.
+- Review OCR results and inferred table columns. English OCR can make mistakes.
+- Text exports do not preserve complex document layouts or embedded images. Use PDF-to-image when page appearance matters.
+- Workbook exports use cell values and cached formula results. Macros, charts and styling are not retained.
+- CSV, TSV and JSON use the first worksheet, table or page. Multi-page image exports use a ZIP; GIF conversion uses the first frame.
+- Some Unicode PDF exports use rendered page images. Blank images may produce empty text files.
+- Legacy Word DOC, presentations, audio, video and unlisted formats are outside the app's scope.
 
-## Build
+## License, signing and release information
 
-Requires **Windows x64** and **Node.js 22.12 or later**. Internet access is needed to install dependencies; the built app works offline.
+| Item | Current status |
+| --- | --- |
+| Project license | [MIT](LICENSE) — use, modify and share under its terms |
+| Windows Authenticode signature | **NotSigned** for v1.3.0 |
+| SHA-256 | Included with the [Windows release](https://github.com/aymenki/luma-circle/releases/tag/v1.3.0) |
+| Independent security certification | None claimed |
+| Software bill of materials | [CycloneDX dependency inventory](docs/sbom.cdx.json) |
+| Third-party terms | [Notices](THIRD-PARTY-NOTICES.txt) and [dependency reference](docs/DEPENDENCIES.md) |
+
+See the [release-integrity record](docs/release-integrity.json) for the exact filename, size, SHA-256 and signature status. A real trusted Windows signature requires an issued code-signing certificate or signing service. [Setup instructions](docs/CODE_SIGNING.md) are provided; no self-signed certificate is presented as trusted certification.
+
+## Build from source
+
+Requires **Windows x64** and **Node.js 22.12 or later**. Internet is needed to install dependencies; packaged conversion and OCR work offline.
 
 ~~~powershell
 npm ci
@@ -45,30 +87,45 @@ npm run build
 npm start
 ~~~
 
-Create the portable Windows executable:
+Create the portable executable:
 
 ~~~powershell
 npm run package
 ~~~
 
-The executable is written to the release folder. Executables and generated build files are excluded from Git history; distribute the portable executable as a GitHub Release asset.
+The build is written to the release folder. Generated executables are distributed as GitHub Release assets rather than committed into Git history.
 
-## Checks
+## Validation
 
 ~~~powershell
 npm test
-npm run test:movement
 npm run test:excel
+npm run test:movement
 ~~~
 
-The suites cover 180 core input/output combinations, 108 workbook conversions, OCR, delimiter detection, Unicode and leading-zero preservation, file drops, automatic saving, center dragging, menu behavior, monitor coordinates and saved placement. Tests use synthetic files and isolated profiles.
+Local development checks covered **180 core conversion combinations**, **108 workbook conversions**, movement, saved placement, OCR, delimiter detection and file saving. The dependency-advisory snapshot reported **0 vulnerabilities on 28 November 2026**. These checks are not independent security certification. [Results, evidence and limitations](docs/VALIDATION.md).
 
-## Limits and implementation
+Recreate the screenshots after building with **npm run docs:screenshots**.
 
-- 25 MB per input file; 100 PDF or rendered image pages; 40 megapixels per input image.
-- 50 queued files; 120 MB per image export.
-- Workbooks: 200,000 rows, 1,000 columns and 2 million cells across all worksheets.
+## Limits
 
-Electron hosts a sandboxed renderer with context isolation and Node integration disabled. A restrictive Content Security Policy keeps the app local. A small native bridge handles window movement, preferences and output saving. No file-upload service or API key is used.
+| Item | Limit |
+| --- | --- |
+| Input file | 25 MB |
+| PDF or rendered image export | 100 pages |
+| Input image | 40 megapixels |
+| Queued files | 50 |
+| Image export | 120 MB |
+| Workbook | 200,000 rows, 1,000 columns, 2 million cells across all worksheets |
 
-Fonts and bundled libraries retain their own licenses. The Noto Sans font license is in the assets/fonts folder; application builds include generated third-party notices.
+## Project information
+
+- [User guide and troubleshooting](docs/USER_GUIDE.md)
+- [Privacy and local data](docs/PRIVACY.md)
+- [Security policy](SECURITY.md)
+- [Code-signing setup](docs/CODE_SIGNING.md)
+- [Dependencies and notices](docs/DEPENDENCIES.md)
+- [Validation](docs/VALIDATION.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Report a bug](https://github.com/aymenki/luma-circle/issues/new/choose)

@@ -20,3 +20,5 @@ preferences.json
 *-test-output/
 .DS_Store
 Thumbs.db
+.preview-profile/
+.preview-output/
