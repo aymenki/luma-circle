@@ -1,0 +1,87 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'electron/**'
+      - 'assets/**'
+      - '*.html'
+      - '*.css'
+      - 'build.mjs'
+      - 'licenses.mjs'
+      - 'package*.json'
+      - '.github/workflows/windows-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - name: Check out the requested commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-fund
+      - name: Install the locked Electron runtime
+        run: node node_modules/electron/install.js
+      - name: Build offline assets
+        run: npm run build
+      - name: Check core conversions
+        run: npm test
+      - name: Check workbook conversions
+        run: npm run test:excel
+      - name: Check circle movement
+        run: npm run test:movement
+      - name: Check position restoration
+        env:
+          LUMA_DRAG_RESTORE: '1'
+        run: npm run test:movement
+      - name: Package the Windows app
+        run: npm run package
+      - name: Check packaged app features
+        shell: pwsh
+        run: |
+          $env:LUMA_PACKAGED_ROOT = Join-Path $PWD 'release/win-unpacked/resources/app.asar'
+          npm run test:features
+      - name: Prepare download integrity and license files
+        shell: pwsh
+        run: |
+          Get-ChildItem release -Filter 'Luma-Circle-*.exe' | ForEach-Object {
+            $digest = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            [IO.File]::WriteAllText($_.FullName + '.sha256', $digest + '  ' + $_.Name + [Environment]::NewLine)
+            $signature = Get-AuthenticodeSignature -LiteralPath $_.FullName
+            if ($signature.Status -ne 'NotSigned') { throw 'Unexpected signature status in unsigned build' }
+          }
+          Copy-Item -LiteralPath LICENSE -Destination release/LICENSE.txt
+          Copy-Item -LiteralPath dist/THIRD-PARTY-NOTICES.txt -Destination release/THIRD-PARTY-NOTICES.txt
+      - name: Upload unsigned build and validation reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: luma-circle-windows-unsigned
+          path: |
+            release/Luma-Circle-*.exe
+            release/*.sha256
+            release/LICENSE.txt
+            release/THIRD-PARTY-NOTICES.txt
+            docs/validation/features-1.4.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

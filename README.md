@@ -67,6 +67,10 @@ Every supported input can be sent to any output circle. For example: PDF → Wor
 - Some Unicode PDF exports use rendered page images. Blank images may produce empty text files.
 - Legacy Word DOC, presentations, audio, video and unlisted formats are outside the app's scope.
 
+## Code signing policy
+
+We are preparing an application to SignPath Foundation. Approval and signing are not active; current releases remain unsigned. Read the [Code signing policy](docs/CODE_SIGNING_POLICY.md) for proposed roles, build controls and conditional attribution.
+
 ## License, signing and release information
 
 | Item | Current status |
